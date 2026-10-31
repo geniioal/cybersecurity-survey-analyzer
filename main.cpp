@@ -86,6 +86,8 @@ void tampilkanResponden() {
 
 void hitungStatistik() {
     // Tanggung jawab Anggota 3 (Function & Recursion)
+    // test perubahan
+    int stat,total;
     cout << "\n[Modul Statistik & Perhitungan Rekursif - Anggota 3]\n";
 }
 
