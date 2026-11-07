@@ -92,14 +92,61 @@ void hitungStatistik() {
 }
 
 void urutkanAwareness() {
-    // Tanggung jawab Anggota 4 (Sorting & Searching)
-    cout << "\n[Modul Sorting Manual - Anggota 4]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Belum ada data responden untuk diurutkan.\n";
+        return;
+    }
+
+    // Menggunakan Bubble Sort Manual untuk mengurutkan skorAwareness (Ascending)
+    for (int i = 0; i < jumlahResponden - 1; i++) {
+        for (int j = 0; j < jumlahResponden - i - 1; j++) {
+            if (daftarResponden[j].skorAwareness > daftarResponden[j + 1].skorAwareness) {
+                // Proses penukaran elemen struct secara manual
+                Responden temp = daftarResponden[j];
+                daftarResponden[j] = daftarResponden[j + 1];
+                daftarResponden[j + 1] = temp;
+            }
+        }
+    }
+    cout << "\n[v] Data responden berhasil diurutkan berdasarkan Skor Awareness secara ascending!\n";
+    cout << "    (Silakan pilih menu 2 untuk melihat data yang sudah rapi).\n";
 }
 
 void cariResponden() {
-    // Tanggung jawab Anggota 4 (Sorting & Searching)
-    cout << "\n[Modul Searching Manual - Anggota 4]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Belum ada data responden di dalam sistem.\n";
+        return;
+    }
+
+    string targetID;
+    cout << "\n=== CARI DATA RESPONDEN BARU ===";
+    cout << "\nMasukkan ID Responden yang dicari: ";
+    cin >> targetID;
+
+    bool ditemukan = false;
+
+    // Menggunakan Linear Search Manual untuk memeriksa ID satu per satu
+    for (int i = 0; i < jumlahResponden; i++) {
+        if (daftarResponden[i].id == targetID) {
+            cout << "\n[v] Data Responden Ditemukan pada indeks ke-" << i << "!\n";
+            cout << "-------------------------------------------------------\n";
+            cout << "ID Responden         : " << daftarResponden[i].id << "\n";
+            cout << "Skor Kebiasaan PW    : " << daftarResponden[i].skorPassword << "\n";
+            cout << "Menggunakan 2FA      : " << (daftarResponden[i].status2FA ? "Ya" : "Tidak") << "\n";
+            cout << "Kebiasaan Backup     : " << (daftarResponden[i].statusBackup ? "Ya" : "Tidak") << "\n";
+            cout << "Skor Awareness       : " << daftarResponden[i].skorAwareness << "\n";
+            cout << "Kategori Awareness   : " << daftarResponden[i].kategoriAwareness << "\n";
+            cout << "-------------------------------------------------------\n";
+            ditemukan = true;
+            break; // Keluar dari loop karena ID unik sudah ditemukan
+        }
+    }
+
+    if (!ditemukan) {
+        cout << "\n[X] Responden dengan ID \"" << targetID << "\" tidak ditemukan.\n";
+    }
 }
+
 
 // Fungsi Rekursif untuk Menghitung Total Skor Awareness
 int hitungTotalAwarenessRekursif(int n) {
