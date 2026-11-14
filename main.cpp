@@ -118,7 +118,7 @@ void hitungStatistik() {
 
     // Output Ringkasan Statistik Wajib
     cout << "\n=======================================================\n";
-    cout << "           ANALISIS STATISTIK WAJIB (ANGGOTA 3)        \n";
+    cout << "                ANALISIS STATISTIK WAJIB                \n";
     cout << "=======================================================\n";
     cout << " Total Responden                 : " << jumlahResponden << " orang\n";
     cout << " Total Skor Awareness (Rekursif) : " << totalAwareness << " poin\n";
