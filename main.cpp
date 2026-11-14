@@ -21,6 +21,7 @@ Responden daftarResponden[MAX_RESPONDEN];
 int jumlahResponden = 0;
 
 // Prototipe Fungsi Modular
+// Contoh Implementasi Modul oleh Anggota 2
 void tambahResponden();
 void tampilkanResponden();
 void hitungStatistik();
@@ -75,13 +76,91 @@ int main() {
 // Integrasi Modul Fungsi (Placeholder Implementasi Anggota 2, 3, dan 4)
 
 void tambahResponden() {
-    // Tanggung jawab Anggota 2 (Data & Core Logic)
-    cout << "\n[Modul Tambah Data Responden - Anggota 2]\n";
+    if (jumlahResponden >= MAX_RESPONDEN) {
+        cout << "\nKapasitas penyimpanan data responden sudah penuh!\n";
+        return;
+    }
+
+    Responden baru;
+    char inputBool;
+
+    cout << "\n--- TAMBAH DATA RESPONDEN ---\n";
+    cout << "Masukkan ID Responden (NIM)           : ";
+    cin >> baru.id;
+
+    // Input & validasi Skor Kebiasaan Password (1-100)
+    do {
+        cout << "Skor Kebiasaan Password (1-100)       : ";
+        cin >> baru.skorPassword;
+        if (baru.skorPassword < 1 || baru.skorPassword > 100) {
+            cout << "Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+        }
+    } while (baru.skorPassword < 1 || baru.skorPassword > 100);
+
+    // Input Status Penggunaan 2FA
+    cout << "Menggunakan 2FA? (y/n)                : ";
+    cin >> inputBool;
+    baru.status2FA = (inputBool == 'y' || inputBool == 'Y');
+
+    // Input Kebiasaan Backup Data
+    cout << "Melakukan Backup Data Berkala? (y/n)  : ";
+    cin >> inputBool;
+    baru.statusBackup = (inputBool == 'y' || inputBool == 'Y');
+
+    // Input & validasi Skor Awareness Keamanan (1-100)
+    do {
+        cout << "Skor Awareness Keamanan (1-100)       : ";
+        cin >> baru.skorAwareness;
+        if (baru.skorAwareness < 1 || baru.skorAwareness > 100) {
+            cout << "Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+        }
+    } while (baru.skorAwareness < 1 || baru.skorAwareness > 100);
+
+    // Pengelompokan Tingkat Awareness (IF-ELSE)
+    if (baru.skorAwareness < 60) {
+        baru.kategoriAwareness = "Low";
+    } else if (baru.skorAwareness <= 79) {
+        baru.kategoriAwareness = "Medium";
+    } else {
+        baru.kategoriAwareness = "High";
+    }
+
+    // Simpan ke array global dan tambah counter
+    daftarResponden[jumlahResponden] = baru;
+    jumlahResponden++;
+
+    cout << "\nData responden berhasil ditambahkan!\n";
 }
 
+// Modul Tampilkan Data Responden (Tugas 2)
 void tampilkanResponden() {
-    // Tanggung jawab Anggota 2 (Data & Core Logic)
-    cout << "\n[Modul Tampilkan Data Responden - Anggota 2]\n";
+    if (jumlahResponden == 0) {
+        cout << "\nBelum ada data responden yang tersimpan.\n";
+        return;
+    }
+
+    cout << "\n=========================================================================================\n";
+    cout << "                              DAFTAR DATA SURVEI RESPONDEN                               \n";
+    cout << "=========================================================================================\n";
+    cout << left << setw(5)  << "No"
+         << setw(15) << "ID (NIM)"
+         << setw(16) << "Skor Password"
+         << setw(12) << "Status 2FA"
+         << setw(15) << "Backup Data"
+         << setw(16) << "Skor Awareness"
+         << setw(10) << "Kategori" << "\n";
+    cout << "-----------------------------------------------------------------------------------------\n";
+
+    for (int i = 0; i < jumlahResponden; i++) {
+        cout << left << setw(5)  << (i + 1)
+             << setw(15) << daftarResponden[i].id
+             << setw(16) << daftarResponden[i].skorPassword
+             << setw(12) << (daftarResponden[i].status2FA ? "Ya" : "Tidak")
+             << setw(15) << (daftarResponden[i].statusBackup ? "Ya" : "Tidak")
+             << setw(16) << daftarResponden[i].skorAwareness
+             << setw(10) << daftarResponden[i].kategoriAwareness << "\n";
+    }
+    cout << "=========================================================================================\n";
 }
 
 void hitungStatistik() {
