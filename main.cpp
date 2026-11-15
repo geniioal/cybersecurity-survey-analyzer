@@ -258,17 +258,16 @@ void tampilkanPersentaseKebiasaan(int jumlah2FA, int jumlahBackup, int jumlahKed
     cout << " - Pengguna 2FA & Backup Rutin   : " << fixed << setprecision(2) << persenKeduanya << "%\n";
 }
 
+// Modul 4: Pengurutan Data (Bubble Sort Manual)
 void urutkanAwareness() {
     if (jumlahResponden == 0) {
         cout << "\n[!] Belum ada data responden untuk diurutkan.\n";
         return;
     }
 
-    // Menggunakan Bubble Sort Manual untuk mengurutkan skorAwareness (Ascending)
     for (int i = 0; i < jumlahResponden - 1; i++) {
         for (int j = 0; j < jumlahResponden - i - 1; j++) {
             if (daftarResponden[j].skorAwareness > daftarResponden[j + 1].skorAwareness) {
-                // Proses penukaran elemen struct secara manual
                 Responden temp = daftarResponden[j];
                 daftarResponden[j] = daftarResponden[j + 1];
                 daftarResponden[j + 1] = temp;
@@ -279,6 +278,7 @@ void urutkanAwareness() {
     cout << "    (Silakan pilih menu 2 untuk melihat data yang sudah rapi).\n";
 }
 
+// Modul 5: Pencarian Data (Linear Search Manual)
 void cariResponden() {
     if (jumlahResponden == 0) {
         cout << "\n[!] Belum ada data responden di dalam sistem.\n";
@@ -286,16 +286,17 @@ void cariResponden() {
     }
 
     string targetID;
-    cout << "\n=== CARI DATA RESPONDEN BARU ===";
-    cout << "\nMasukkan ID Responden yang dicari: ";
+    cout << "\n=======================================================\n";
+    cout << "                  CARI DATA RESPONDEN                  \n";
+    cout << "=======================================================\n";
+    cout << "Masukkan ID Responden yang dicari: ";
     cin >> targetID;
 
     bool ditemukan = false;
 
-    // Menggunakan Linear Search Manual untuk memeriksa ID satu per satu
     for (int i = 0; i < jumlahResponden; i++) {
         if (daftarResponden[i].id == targetID) {
-            cout << "\n[v] Data Responden Ditemukan pada indeks ke-" << i << "!\n";
+            cout << "\n[v] Data Responden Ditemukan (Urutan ke-" << (i + 1) << ")!\n";
             cout << "-------------------------------------------------------\n";
             cout << "ID Responden         : " << daftarResponden[i].id << "\n";
             cout << "Skor Kebiasaan PW    : " << daftarResponden[i].skorPassword << "\n";
@@ -305,7 +306,7 @@ void cariResponden() {
             cout << "Kategori Awareness   : " << daftarResponden[i].kategoriAwareness << "\n";
             cout << "-------------------------------------------------------\n";
             ditemukan = true;
-            break; // Keluar dari loop karena ID unik sudah ditemukan
+            break; 
         }
     }
 
