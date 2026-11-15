@@ -80,6 +80,16 @@ int main() {
     return 0;
 }
 
+string tentukanKategoriAwareness(int skor) {
+    if (skor < 60) {
+        return "Low";
+    } else if (skor <= 79) {
+        return "Medium";
+    } else {
+        return "High";
+    }
+}
+
 // Modul 1: Input & Validasi Data Responden
 void tambahResponden() {
     if (jumlahResponden >= MAX_RESPONDEN) {
