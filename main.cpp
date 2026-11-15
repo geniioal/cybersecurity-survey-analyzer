@@ -199,19 +199,121 @@ void tampilkanResponden() {
 }
 
 void hitungStatistik() {
-    // Tanggung jawab Anggota 3 (Function & Recursion)
-    cout << "\n[Modul Statistik & Perhitungan Rekursif - Anggota 3]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Data responden masih kosong. Silakan tambah data terlebih dahulu.\n";
+        return;
+    }
+    int totalAwareness = hitungTotalAwarenessRekursif(jumlahResponden);
+    double rataRataAwareness = (totalAwareness * 1.0) / jumlahResponden;
+
+    int minAwareness = daftarResponden[0].skorAwareness;
+    int maxAwareness = daftarResponden[0].skorAwareness;
+    int jumlah2FA = 0;
+    int jumlahBackup = 0;
+    int jumlahKeduanya = 0;
+
+    for (int i = 0; i < jumlahResponden; i++) {
+        if (daftarResponden[i].skorAwareness < minAwareness) {
+            minAwareness = daftarResponden[i].skorAwareness;
+        }
+        if (daftarResponden[i].skorAwareness > maxAwareness) {
+            maxAwareness = daftarResponden[i].skorAwareness;
+        }
+        if (daftarResponden[i].status2FA) {
+            jumlah2FA++;
+        }
+        if (daftarResponden[i].statusBackup) {
+            jumlahBackup++;
+        }
+        if (daftarResponden[i].status2FA && daftarResponden[i].statusBackup) {
+            jumlahKeduanya++;
+        }
+    }
+
+    cout << "\n=======================================================\n";
+    cout << "         ANALISIS STATISTIK & KEBIASAAN DIGITAL        \n";
+    cout << "=======================================================\n";
+    cout << " Total Responden                 : " << jumlahResponden << " orang\n";
+    cout << " Total Skor Awareness (Rekursif) : " << totalAwareness << " poin\n";
+    cout << " Rata-rata Skor Awareness        : " << fixed << setprecision(2) << rataRataAwareness << endl;
+    cout << " Skor Awareness Minimum          : " << minAwareness << endl;
+    cout << " Skor Awareness Maksimum         : " << maxAwareness << endl;
+    cout << "-------------------------------------------------------\n";
+    cout << " FREKUENSI KEBIASAAN DIGITAL:\n";
+    cout << " - Pengguna Autentikasi 2FA      : " << jumlah2FA << " responden\n";
+    cout << " - Melakukan Backup Data Rutin    : " << jumlahBackup << " responden\n";
+    tampilkanPersentaseKebiasaan(jumlah2FA, jumlahBackup, jumlahKeduanya);
+    cout << "=======================================================\n";
+}
+
+void tampilkanPersentaseKebiasaan(int jumlah2FA, int jumlahBackup, int jumlahKeduanya) {
+    double persen2FA = (jumlah2FA * 100.0) / jumlahResponden;
+    double persenBackup = (jumlahBackup * 100.0) / jumlahResponden;
+    double persenKeduanya = (jumlahKeduanya * 100.0) / jumlahResponden;
+
+    cout << "-------------------------------------------------------\n";
+    cout << " PERSENTASE KEBIASAAN DIGITAL:\n";
+    cout << " - Persentase Pengguna 2FA       : " << fixed << setprecision(2) << persen2FA << "%\n";
+    cout << " - Persentase Backup Rutin       : " << fixed << setprecision(2) << persenBackup << "%\n";
+    cout << " - Pengguna 2FA & Backup Rutin   : " << fixed << setprecision(2) << persenKeduanya << "%\n";
 }
 
 void urutkanAwareness() {
-    // Tanggung jawab Anggota 4 (Sorting & Searching)
-    cout << "\n[Modul Sorting Manual - Anggota 4]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Belum ada data responden untuk diurutkan.\n";
+        return;
+    }
+
+    // Menggunakan Bubble Sort Manual untuk mengurutkan skorAwareness (Ascending)
+    for (int i = 0; i < jumlahResponden - 1; i++) {
+        for (int j = 0; j < jumlahResponden - i - 1; j++) {
+            if (daftarResponden[j].skorAwareness > daftarResponden[j + 1].skorAwareness) {
+                // Proses penukaran elemen struct secara manual
+                Responden temp = daftarResponden[j];
+                daftarResponden[j] = daftarResponden[j + 1];
+                daftarResponden[j + 1] = temp;
+            }
+        }
+    }
+    cout << "\n[v] Data responden berhasil diurutkan berdasarkan Skor Awareness secara ascending!\n";
+    cout << "    (Silakan pilih menu 2 untuk melihat data yang sudah rapi).\n";
 }
 
 void cariResponden() {
-    // Tanggung jawab Anggota 4 (Sorting & Searching)
-    cout << "\n[Modul Searching Manual - Anggota 4]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Belum ada data responden di dalam sistem.\n";
+        return;
+    }
+
+    string targetID;
+    cout << "\n=== CARI DATA RESPONDEN BARU ===";
+    cout << "\nMasukkan ID Responden yang dicari: ";
+    cin >> targetID;
+
+    bool ditemukan = false;
+
+    // Menggunakan Linear Search Manual untuk memeriksa ID satu per satu
+    for (int i = 0; i < jumlahResponden; i++) {
+        if (daftarResponden[i].id == targetID) {
+            cout << "\n[v] Data Responden Ditemukan pada indeks ke-" << i << "!\n";
+            cout << "-------------------------------------------------------\n";
+            cout << "ID Responden         : " << daftarResponden[i].id << "\n";
+            cout << "Skor Kebiasaan PW    : " << daftarResponden[i].skorPassword << "\n";
+            cout << "Menggunakan 2FA      : " << (daftarResponden[i].status2FA ? "Ya" : "Tidak") << "\n";
+            cout << "Kebiasaan Backup     : " << (daftarResponden[i].statusBackup ? "Ya" : "Tidak") << "\n";
+            cout << "Skor Awareness       : " << daftarResponden[i].skorAwareness << "\n";
+            cout << "Kategori Awareness   : " << daftarResponden[i].kategoriAwareness << "\n";
+            cout << "-------------------------------------------------------\n";
+            ditemukan = true;
+            break; // Keluar dari loop karena ID unik sudah ditemukan
+        }
+    }
+
+    if (!ditemukan) {
+        cout << "\n[X] Responden dengan ID \"" << targetID << "\" tidak ditemukan.\n";
+    }
 }
+
 
 // Fungsi Rekursif untuk Menghitung Total Skor Awareness
 int hitungTotalAwarenessRekursif(int n) {
