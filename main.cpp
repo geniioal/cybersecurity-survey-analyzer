@@ -80,19 +80,182 @@ int main() {
     return 0;
 }
 
+// Modul 1: Input & Validasi Data Responden
 void tambahResponden() {
-    // Tanggung jawab Anggota 2 (Data & Core Logic)
-    cout << "\n[Modul Tambah Data Responden - Anggota 2]\n";
+    if (jumlahResponden >= MAX_RESPONDEN) {
+        cout << "\n[!] Kapasitas penyimpanan data responden sudah penuh!\n";
+        return;
+    }
+
+    Responden baru;
+
+    cout << "\n=======================================================\n";
+    cout << "                 TAMBAH DATA RESPONDEN                 \n";
+    cout << "=======================================================\n";
+    cout << "Masukkan ID Responden (NIM)           : ";
+    cin >> baru.id;
+
+    for (int i = 0; i < jumlahResponden; i++) {
+        if (daftarResponden[i].id == baru.id) {
+            cout << "\n[!] Gagal: ID Responden \"" << baru.id << "\" sudah terdaftar!\n";
+            return;
+        }
+    }
+
+    while (true) {
+        cout << "Skor Kebiasaan Password (1-100)       : ";
+        cin >> baru.skorPassword;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "[!] Input harus berupa angka!\n";
+        } else if (baru.skorPassword < 1 || baru.skorPassword > 100) {
+            cout << "[!] Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+        } else {
+            break;
+        }
+    }
+
+    string inputPilihan;
+    while (true) {
+        cout << "Menggunakan 2FA? (y/n)                : ";
+        cin >> inputPilihan;
+        if (inputPilihan == "y" || inputPilihan == "Y") {
+            baru.status2FA = true;
+            break;
+        } else if (inputPilihan == "n" || inputPilihan == "N") {
+            baru.status2FA = false;
+            break;
+        } else {
+            cout << "[!] Input tidak valid! Ketik 'y' untuk Ya atau 'n' untuk Tidak.\n";
+        }
+    }
+
+    while (true) {
+        cout << "Melakukan Backup Data Berkala? (y/n)  : ";
+        cin >> inputPilihan;
+        if (inputPilihan == "y" || inputPilihan == "Y") {
+            baru.statusBackup = true;
+            break;
+        } else if (inputPilihan == "n" || inputPilihan == "N") {
+            baru.statusBackup = false;
+            break;
+        } else {
+            cout << "[!] Input tidak valid! Ketik 'y' untuk Ya atau 'n' untuk Tidak.\n";
+        }
+    }
+
+    while (true) {
+        cout << "Skor Awareness Keamanan (1-100)       : ";
+        cin >> baru.skorAwareness;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "[!] Input harus berupa angka!\n";
+        } else if (baru.skorAwareness < 1 || baru.skorAwareness > 100) {
+            cout << "[!] Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+        } else {
+            break;
+        }
+    }
+
+    baru.kategoriAwareness = tentukanKategoriAwareness(baru.skorAwareness);
+
+    daftarResponden[jumlahResponden] = baru;
+    jumlahResponden++;
+
+    cout << "\n[v] Data responden berhasil ditambahkan!\n";
 }
 
+// Modul 2: Tampilkan Seluruh Data Responden
 void tampilkanResponden() {
-    // Tanggung jawab Anggota 2 (Data & Core Logic)
-    cout << "\n[Modul Tampilkan Data Responden - Anggota 2]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Belum ada data responden yang tersimpan.\n";
+        return;
+    }
+
+    cout << "\n=========================================================================================\n";
+    cout << "                              DAFTAR DATA SURVEI RESPONDEN                               \n";
+    cout << "=========================================================================================\n";
+    cout << left << setw(5)  << "No"
+         << setw(15) << "ID (NIM)"
+         << setw(16) << "Skor Password"
+         << setw(12) << "Status 2FA"
+         << setw(15) << "Backup Data"
+         << setw(16) << "Skor Awareness"
+         << setw(10) << "Kategori" << "\n";
+    cout << "-----------------------------------------------------------------------------------------\n";
+
+    for (int i = 0; i < jumlahResponden; i++) {
+        cout << left << setw(5)  << (i + 1)
+             << setw(15) << daftarResponden[i].id
+             << setw(16) << daftarResponden[i].skorPassword
+             << setw(12) << (daftarResponden[i].status2FA ? "Ya" : "Tidak")
+             << setw(15) << (daftarResponden[i].statusBackup ? "Ya" : "Tidak")
+             << setw(16) << daftarResponden[i].skorAwareness
+             << setw(10) << daftarResponden[i].kategoriAwareness << "\n";
+    }
+    cout << "=========================================================================================\n";
 }
 
 void hitungStatistik() {
-    // Tanggung jawab Anggota 3 (Function & Recursion)
-    cout << "\n[Modul Statistik & Perhitungan Rekursif - Anggota 3]\n";
+    if (jumlahResponden == 0) {
+        cout << "\n[!] Data responden masih kosong. Silakan tambah data terlebih dahulu.\n";
+        return;
+    }
+    int totalAwareness = hitungTotalAwarenessRekursif(jumlahResponden);
+    double rataRataAwareness = (totalAwareness * 1.0) / jumlahResponden;
+
+    int minAwareness = daftarResponden[0].skorAwareness;
+    int maxAwareness = daftarResponden[0].skorAwareness;
+    int jumlah2FA = 0;
+    int jumlahBackup = 0;
+    int jumlahKeduanya = 0;
+
+    for (int i = 0; i < jumlahResponden; i++) {
+        if (daftarResponden[i].skorAwareness < minAwareness) {
+            minAwareness = daftarResponden[i].skorAwareness;
+        }
+        if (daftarResponden[i].skorAwareness > maxAwareness) {
+            maxAwareness = daftarResponden[i].skorAwareness;
+        }
+        if (daftarResponden[i].status2FA) {
+            jumlah2FA++;
+        }
+        if (daftarResponden[i].statusBackup) {
+            jumlahBackup++;
+        }
+        if (daftarResponden[i].status2FA && daftarResponden[i].statusBackup) {
+            jumlahKeduanya++;
+        }
+    }
+
+    cout << "\n=======================================================\n";
+    cout << "         ANALISIS STATISTIK & KEBIASAAN DIGITAL        \n";
+    cout << "=======================================================\n";
+    cout << " Total Responden                 : " << jumlahResponden << " orang\n";
+    cout << " Total Skor Awareness (Rekursif) : " << totalAwareness << " poin\n";
+    cout << " Rata-rata Skor Awareness        : " << fixed << setprecision(2) << rataRataAwareness << endl;
+    cout << " Skor Awareness Minimum          : " << minAwareness << endl;
+    cout << " Skor Awareness Maksimum         : " << maxAwareness << endl;
+    cout << "-------------------------------------------------------\n";
+    cout << " FREKUENSI KEBIASAAN DIGITAL:\n";
+    cout << " - Pengguna Autentikasi 2FA      : " << jumlah2FA << " responden\n";
+    cout << " - Melakukan Backup Data Rutin    : " << jumlahBackup << " responden\n";
+    tampilkanPersentaseKebiasaan(jumlah2FA, jumlahBackup, jumlahKeduanya);
+    cout << "=======================================================\n";
+}
+
+void tampilkanPersentaseKebiasaan(int jumlah2FA, int jumlahBackup, int jumlahKeduanya) {
+    double persen2FA = (jumlah2FA * 100.0) / jumlahResponden;
+    double persenBackup = (jumlahBackup * 100.0) / jumlahResponden;
+    double persenKeduanya = (jumlahKeduanya * 100.0) / jumlahResponden;
+
+    cout << "-------------------------------------------------------\n";
+    cout << " PERSENTASE KEBIASAAN DIGITAL:\n";
+    cout << " - Persentase Pengguna 2FA       : " << fixed << setprecision(2) << persen2FA << "%\n";
+    cout << " - Persentase Backup Rutin       : " << fixed << setprecision(2) << persenBackup << "%\n";
+    cout << " - Pengguna 2FA & Backup Rutin   : " << fixed << setprecision(2) << persenKeduanya << "%\n";
 }
 
 // Modul 4: Pengurutan Data (Bubble Sort Manual)
