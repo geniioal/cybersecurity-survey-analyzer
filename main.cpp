@@ -80,67 +80,97 @@ int main() {
     return 0;
 }
 
+// Modul 1: Input & Validasi Data Responden
 void tambahResponden() {
     if (jumlahResponden >= MAX_RESPONDEN) {
-        cout << "\nKapasitas penyimpanan data responden sudah penuh!\n";
+        cout << "\n[!] Kapasitas penyimpanan data responden sudah penuh!\n";
         return;
     }
 
     Responden baru;
-    char inputBool;
 
-    cout << "\n--- TAMBAH DATA RESPONDEN ---\n";
+    cout << "\n=======================================================\n";
+    cout << "                 TAMBAH DATA RESPONDEN                 \n";
+    cout << "=======================================================\n";
     cout << "Masukkan ID Responden (NIM)           : ";
     cin >> baru.id;
 
-    // Input & validasi Skor Kebiasaan Password (1-100)
-    do {
-        cout << "Skor Kebiasaan Password (1-100)       : ";
-        cin >> baru.skorPassword;
-        if (baru.skorPassword < 1 || baru.skorPassword > 100) {
-            cout << "Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+    for (int i = 0; i < jumlahResponden; i++) {
+        if (daftarResponden[i].id == baru.id) {
+            cout << "\n[!] Gagal: ID Responden \"" << baru.id << "\" sudah terdaftar!\n";
+            return;
         }
-    } while (baru.skorPassword < 1 || baru.skorPassword > 100);
-
-    // Input Status Penggunaan 2FA
-    cout << "Menggunakan 2FA? (y/n)                : ";
-    cin >> inputBool;
-    baru.status2FA = (inputBool == 'y' || inputBool == 'Y');
-
-    // Input Kebiasaan Backup Data
-    cout << "Melakukan Backup Data Berkala? (y/n)  : ";
-    cin >> inputBool;
-    baru.statusBackup = (inputBool == 'y' || inputBool == 'Y');
-
-    // Input & validasi Skor Awareness Keamanan (1-100)
-    do {
-        cout << "Skor Awareness Keamanan (1-100)       : ";
-        cin >> baru.skorAwareness;
-        if (baru.skorAwareness < 1 || baru.skorAwareness > 100) {
-            cout << "Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
-        }
-    } while (baru.skorAwareness < 1 || baru.skorAwareness > 100);
-
-    // Pengelompokan Tingkat Awareness (IF-ELSE)
-    if (baru.skorAwareness < 60) {
-        baru.kategoriAwareness = "Low";
-    } else if (baru.skorAwareness <= 79) {
-        baru.kategoriAwareness = "Medium";
-    } else {
-        baru.kategoriAwareness = "High";
     }
 
-    // Simpan ke array global dan tambah counter
+    while (true) {
+        cout << "Skor Kebiasaan Password (1-100)       : ";
+        cin >> baru.skorPassword;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "[!] Input harus berupa angka!\n";
+        } else if (baru.skorPassword < 1 || baru.skorPassword > 100) {
+            cout << "[!] Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+        } else {
+            break;
+        }
+    }
+
+    string inputPilihan;
+    while (true) {
+        cout << "Menggunakan 2FA? (y/n)                : ";
+        cin >> inputPilihan;
+        if (inputPilihan == "y" || inputPilihan == "Y") {
+            baru.status2FA = true;
+            break;
+        } else if (inputPilihan == "n" || inputPilihan == "N") {
+            baru.status2FA = false;
+            break;
+        } else {
+            cout << "[!] Input tidak valid! Ketik 'y' untuk Ya atau 'n' untuk Tidak.\n";
+        }
+    }
+
+    while (true) {
+        cout << "Melakukan Backup Data Berkala? (y/n)  : ";
+        cin >> inputPilihan;
+        if (inputPilihan == "y" || inputPilihan == "Y") {
+            baru.statusBackup = true;
+            break;
+        } else if (inputPilihan == "n" || inputPilihan == "N") {
+            baru.statusBackup = false;
+            break;
+        } else {
+            cout << "[!] Input tidak valid! Ketik 'y' untuk Ya atau 'n' untuk Tidak.\n";
+        }
+    }
+
+    while (true) {
+        cout << "Skor Awareness Keamanan (1-100)       : ";
+        cin >> baru.skorAwareness;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "[!] Input harus berupa angka!\n";
+        } else if (baru.skorAwareness < 1 || baru.skorAwareness > 100) {
+            cout << "[!] Input tidak valid! Masukkan nilai antara 1 hingga 100.\n";
+        } else {
+            break;
+        }
+    }
+
+    baru.kategoriAwareness = tentukanKategoriAwareness(baru.skorAwareness);
+
     daftarResponden[jumlahResponden] = baru;
     jumlahResponden++;
 
-    cout << "\nData responden berhasil ditambahkan!\n";
+    cout << "\n[v] Data responden berhasil ditambahkan!\n";
 }
 
-// Modul Tampilkan Data Responden (Tugas 2)
+// Modul 2: Tampilkan Seluruh Data Responden
 void tampilkanResponden() {
     if (jumlahResponden == 0) {
-        cout << "\nBelum ada data responden yang tersimpan.\n";
+        cout << "\n[!] Belum ada data responden yang tersimpan.\n";
         return;
     }
 
