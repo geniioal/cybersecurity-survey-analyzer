@@ -96,7 +96,7 @@ void hitungStatistik() {
         return;
     }
     int totalAwareness = hitungTotalAwarenessRekursif(jumlahResponden);
-    double rataRataAwareness = static_cast<double>(totalAwareness) / jumlahResponden;
+    double rataRataAwareness = (totalAwareness * 1.0) / jumlahResponden;
 
     int minAwareness = daftarResponden[0].skorAwareness;
     int maxAwareness = daftarResponden[0].skorAwareness;
@@ -139,9 +139,9 @@ void hitungStatistik() {
 }
 
 void tampilkanPersentaseKebiasaan(int jumlah2FA, int jumlahBackup, int jumlahKeduanya) {
-    double persen2FA = (static_cast<double>(jumlah2FA) / jumlahResponden) * 100.0;
-    double persenBackup = (static_cast<double>(jumlahBackup) / jumlahResponden) * 100.0;
-    double persenKeduanya = (static_cast<double>(jumlahKeduanya) / jumlahResponden) * 100.0;
+    double persen2FA = (jumlah2FA * 100.0) / jumlahResponden;
+    double persenBackup = (jumlahBackup * 100.0) / jumlahResponden;
+    double persenKeduanya = (jumlahKeduanya * 100.0) / jumlahResponden;
 
     cout << "-------------------------------------------------------\n";
     cout << " PERSENTASE KEBIASAAN DIGITAL:\n";
