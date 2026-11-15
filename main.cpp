@@ -20,14 +20,15 @@ struct Responden {
 Responden daftarResponden[MAX_RESPONDEN];
 int jumlahResponden = 0;
 
-// Prototipe Fungsi Modular
-// Contoh Implementasi Modul oleh Anggota 2
 void tambahResponden();
 void tampilkanResponden();
 void hitungStatistik();
 void urutkanAwareness();
 void cariResponden();
 int hitungTotalAwarenessRekursif(int n);
+
+string tentukanKategoriAwareness(int skor);
+void tampilkanPersentaseKebiasaan(int jumlah2FA, int jumlahBackup, int jumlahKeduanya);
 
 int main() {
     int pilihan;
@@ -45,6 +46,12 @@ int main() {
         cout << "-------------------------------------------------------\n";
         cout << "Pilihan Menu (1-6): ";
         cin >> pilihan;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            pilihan = 0; // Arahkan ke default switch
+        }
 
         switch (pilihan) {
             case 1:
@@ -72,8 +79,6 @@ int main() {
 
     return 0;
 }
-
-// Integrasi Modul Fungsi (Placeholder Implementasi Anggota 2, 3, dan 4)
 
 void tambahResponden() {
     if (jumlahResponden >= MAX_RESPONDEN) {
@@ -168,17 +173,14 @@ void hitungStatistik() {
         cout << "\n[!] Data responden masih kosong. Silakan tambah data terlebih dahulu.\n";
         return;
     }
-    // Menghitung Total Skor menggunakan Fungsi Rekursif
     int totalAwareness = hitungTotalAwarenessRekursif(jumlahResponden);
+    double rataRataAwareness = (totalAwareness * 1.0) / jumlahResponden;
 
-    // Menghitung Rata-Rata Skor Awareness
-    double rataRataAwareness = static_cast<double>(totalAwareness) / jumlahResponden;
-
-    // Menghitung Nilai Minimum, Maksimum, dan Frekuensi Kebiasaan
     int minAwareness = daftarResponden[0].skorAwareness;
     int maxAwareness = daftarResponden[0].skorAwareness;
     int jumlah2FA = 0;
     int jumlahBackup = 0;
+    int jumlahKeduanya = 0;
 
     for (int i = 0; i < jumlahResponden; i++) {
         if (daftarResponden[i].skorAwareness < minAwareness) {
@@ -193,11 +195,13 @@ void hitungStatistik() {
         if (daftarResponden[i].statusBackup) {
             jumlahBackup++;
         }
+        if (daftarResponden[i].status2FA && daftarResponden[i].statusBackup) {
+            jumlahKeduanya++;
+        }
     }
 
-    // Output Ringkasan Statistik Wajib
     cout << "\n=======================================================\n";
-    cout << "           ANALISIS STATISTIK WAJIB (ANGGOTA 3)        \n";
+    cout << "         ANALISIS STATISTIK & KEBIASAAN DIGITAL        \n";
     cout << "=======================================================\n";
     cout << " Total Responden                 : " << jumlahResponden << " orang\n";
     cout << " Total Skor Awareness (Rekursif) : " << totalAwareness << " poin\n";
@@ -208,8 +212,20 @@ void hitungStatistik() {
     cout << " FREKUENSI KEBIASAAN DIGITAL:\n";
     cout << " - Pengguna Autentikasi 2FA      : " << jumlah2FA << " responden\n";
     cout << " - Melakukan Backup Data Rutin    : " << jumlahBackup << " responden\n";
+    tampilkanPersentaseKebiasaan(jumlah2FA, jumlahBackup, jumlahKeduanya);
     cout << "=======================================================\n";
+}
 
+void tampilkanPersentaseKebiasaan(int jumlah2FA, int jumlahBackup, int jumlahKeduanya) {
+    double persen2FA = (jumlah2FA * 100.0) / jumlahResponden;
+    double persenBackup = (jumlahBackup * 100.0) / jumlahResponden;
+    double persenKeduanya = (jumlahKeduanya * 100.0) / jumlahResponden;
+
+    cout << "-------------------------------------------------------\n";
+    cout << " PERSENTASE KEBIASAAN DIGITAL:\n";
+    cout << " - Persentase Pengguna 2FA       : " << fixed << setprecision(2) << persen2FA << "%\n";
+    cout << " - Persentase Backup Rutin       : " << fixed << setprecision(2) << persenBackup << "%\n";
+    cout << " - Pengguna 2FA & Backup Rutin   : " << fixed << setprecision(2) << persenKeduanya << "%\n";
 }
 
 void urutkanAwareness() {
