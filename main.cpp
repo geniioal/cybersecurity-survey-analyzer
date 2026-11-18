@@ -50,7 +50,7 @@ int main() {
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
-            pilihan = 0; // Arahkan ke default switch
+            pilihan = 0; // ke default switch
         }
 
         switch (pilihan) {
